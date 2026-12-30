@@ -1,0 +1,17 @@
+# systemd 使用者服務（草稿，尚未安裝）。安裝步驟見 deploy/README.md
+[Unit]
+Description=muse-engine: Muse-Glimmer-1.5-30B NVFP4 + DFlash-2 (127.0.0.1:8130)
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/muse-engine
+ExecStart=%h/projects/muse-engine/build/muse-server --host 127.0.0.1 --port 8130
+# 啟動時顯示記憶體不足 22 GB 會以代碼 1 結束；兩分鐘內失敗三次就不再重試
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

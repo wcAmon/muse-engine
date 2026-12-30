@@ -1,0 +1,10 @@
+/build/
+/models/
+/.remember/
+/.claude/
+__pycache__/
+# 測試資料只公開自己寫的部分；其餘含第三方或私人內容，不可加入
+/testdata/*
+!/testdata/p_*.txt
+!/testdata/ref_zh.txt
+!/testdata/ref_code.txt
